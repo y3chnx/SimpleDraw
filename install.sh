@@ -1,12 +1,42 @@
-#!/bin/bash
-set -e
-cd "$(dirname "$0")"
+echo "Welecome to SimpleDraw!"
+echo "Visit my Github Repository: https://github.com/y3chnx/SimpleDraw"
 
-# Install Rust if it is missing
-if ! command -v cargo >/dev/null; then
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-  . "$HOME/.cargo/env"
+
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_URL="https://github.com/y3chnx/SimpleDraw.git"
+BRANCH="main"
+WORK_DIR="$(mktemp -d)"
+
+cleanup() {
+  rm -rf "$WORK_DIR"
+}
+trap cleanup EXIT
+
+if ! command -v git >/dev/null 2>&1; then
+  echo "Error: git is required to install SimpleDraw." >&2
+  exit 1
 fi
 
-# Build and install the app and the command line tool
-cargo install --path . --force
+if ! command -v cargo >/dev/null 2>&1; then
+  echo "Error: cargo (Rust toolchain) is required to install SimpleDraw." >&2
+  echo "Install Rust from https://rustup.rs/ and try again." >&2
+  exit 1
+fi
+
+echo "Downloading SimpleDraw..."
+git clone --depth 1 --branch "$BRANCH" "$REPO_URL" "$WORK_DIR/SimpleDraw"
+
+cd "$WORK_DIR/SimpleDraw"
+
+if [ ! -f "Cargo.toml" ]; then
+  echo "Error: Cargo.toml not found in $WORK_DIR/SimpleDraw." >&2
+  exit 1
+fi
+
+echo "Installing SimpleDraw..."
+cargo install --path .
+
+echo "Done! SimpleDraw has been installed."
+echo "Thank you very much!"
