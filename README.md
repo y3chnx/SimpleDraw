@@ -20,6 +20,10 @@ Run the following command in your terminal to install SimpleDraw using `install.
 curl -fsSL https://raw.githubusercontent.com/y3chnx/SimpleDraw/main/install.sh | bash
 ```
 
+```bash
+simple-draw
+```
+
 ## Extensions 
 You can make Extensions for Simple Draw. You can add your own tools in Simple Draw. You can ask your agent that has [Agent Skill](SKILL.md) to make them. Please publicize your amazing extensions online. (PLEASE OPENSOURCE!)
 
