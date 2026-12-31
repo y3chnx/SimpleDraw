@@ -17,7 +17,7 @@ This Application supports Bash terminals only.
 Run the following command in your terminal to install SimpleDraw using `install.sh`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/y3chnx/SimpleDraw/main/install.sh
+curl -fsSL https://raw.githubusercontent.com/y3chnx/SimpleDraw/main/install.sh | bash
 ```
 
 ## Extensions 
