@@ -1,9 +1,11 @@
 echo "Welecome to SimpleDraw!"
 echo "Visit my Github Repository: https://github.com/y3chnx/SimpleDraw"
 
-
 #!/usr/bin/env bash
 set -euo pipefail
+
+echo "Welcome to SimpleDraw!"
+echo "Visit my Github Repository: https://github.com/y3chnx/SimpleDraw"
 
 REPO_URL="https://github.com/y3chnx/SimpleDraw.git"
 BRANCH="main"
@@ -36,7 +38,7 @@ if [ ! -f "Cargo.toml" ]; then
 fi
 
 echo "Installing SimpleDraw..."
-cargo install --path .
+cargo install --path . --force
 
 echo "Done! SimpleDraw has been installed."
 echo "Thank you very much!"
